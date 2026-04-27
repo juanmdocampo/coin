@@ -131,71 +131,60 @@
         For cruz: show right half → x offset shifts image left by half its width.
       -->
 
-      <!-- CARA (heads) — left coin in the photo -->
+      <!-- CARA (heads) -->
       <div class="coin-face" id="face-cara">
         <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
           <defs>
             <clipPath id="clip-cara"><circle cx="200" cy="200" r="198"/></clipPath>
             <radialGradient id="shine-c" cx="32%" cy="26%" r="62%">
-              <stop offset="0%"   stop-color="rgba(255,255,255,0.25)"/>
-              <stop offset="55%"  stop-color="rgba(255,255,255,0.05)"/>
+              <stop offset="0%"   stop-color="rgba(255,255,255,0.18)"/>
+              <stop offset="55%"  stop-color="rgba(255,255,255,0.04)"/>
               <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
             </radialGradient>
             <radialGradient id="edge-c" cx="50%" cy="50%" r="50%">
-              <stop offset="79%"  stop-color="transparent"/>
-              <stop offset="91%"  stop-color="rgba(0,0,0,0.6)"/>
-              <stop offset="100%" stop-color="rgba(0,0,0,0.95)"/>
+              <stop offset="82%"  stop-color="transparent"/>
+              <stop offset="93%"  stop-color="rgba(0,0,0,0.55)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.92)"/>
             </radialGradient>
           </defs>
-          <circle cx="200" cy="200" r="200" fill="#111"/>
-          <!--
-            Image is 992px wide × ~620px tall.
-            We want the LEFT coin (roughly centre at x≈248, y≈310 in image coords).
-            Scale the image so it fills 400px height: scale = 400/620 ≈ 0.645
-            Scaled image: 640×400.
-            Left coin centre in scaled coords: x≈248*0.645≈160, y≈310*0.645≈200
-            To centre that at SVG (200,200): dx = 200-160 = 40
-          -->
+          <!-- Black bg (matches the photo's black bg perfectly) -->
+          <circle cx="200" cy="200" r="200" fill="#000"/>
+          <!-- Full image, centred and filling the circle -->
           <image
-            href="./una-moneda-el-argentino-de-peso.jpg"
-            x="40" y="0"
-            width="640" height="400"
+            href="./Cara.png"
+            x="0" y="0" width="400" height="400"
             clip-path="url(#clip-cara)"
-            preserveAspectRatio="none"
+            preserveAspectRatio="xMidYMid meet"
           />
+          <!-- Subtle shine -->
           <circle cx="200" cy="200" r="198" fill="url(#shine-c)" clip-path="url(#clip-cara)"/>
+          <!-- Edge depth ring -->
           <circle cx="200" cy="200" r="200" fill="url(#edge-c)"/>
         </svg>
       </div>
 
-      <!-- CRUZ (tails) — right coin in the photo -->
+      <!-- CRUZ (tails) -->
       <div class="coin-face" id="face-cruz">
         <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
           <defs>
             <clipPath id="clip-cruz"><circle cx="200" cy="200" r="198"/></clipPath>
             <radialGradient id="shine-t" cx="68%" cy="26%" r="62%">
-              <stop offset="0%"   stop-color="rgba(255,255,255,0.22)"/>
-              <stop offset="55%"  stop-color="rgba(255,255,255,0.05)"/>
+              <stop offset="0%"   stop-color="rgba(255,255,255,0.18)"/>
+              <stop offset="55%"  stop-color="rgba(255,255,255,0.04)"/>
               <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
             </radialGradient>
             <radialGradient id="edge-t" cx="50%" cy="50%" r="50%">
-              <stop offset="79%"  stop-color="transparent"/>
-              <stop offset="91%"  stop-color="rgba(0,0,0,0.6)"/>
-              <stop offset="100%" stop-color="rgba(0,0,0,0.95)"/>
+              <stop offset="82%"  stop-color="transparent"/>
+              <stop offset="93%"  stop-color="rgba(0,0,0,0.55)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.92)"/>
             </radialGradient>
           </defs>
-          <circle cx="200" cy="200" r="200" fill="#111"/>
-          <!--
-            Right coin centre in original image: x≈744, y≈310.
-            Scaled (640×400): x≈744*0.645≈480, y≈200.
-            To centre at SVG (200,200): dx = 200-480 = -280
-          -->
+          <circle cx="200" cy="200" r="200" fill="#000"/>
           <image
-            href="./una-moneda-el-argentino-de-peso.jpg"
-            x="-280" y="0"
-            width="640" height="400"
+            href="./Cruz.png"
+            x="0" y="0" width="400" height="400"
             clip-path="url(#clip-cruz)"
-            preserveAspectRatio="none"
+            preserveAspectRatio="xMidYMid meet"
           />
           <circle cx="200" cy="200" r="198" fill="url(#shine-t)" clip-path="url(#clip-cruz)"/>
           <circle cx="200" cy="200" r="200" fill="url(#edge-t)"/>
